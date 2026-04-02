@@ -1,8 +1,9 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
 const Login = () => {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -48,19 +49,26 @@ const Login = () => {
 
     setLoading(true);
     try {
-      // TODO: Call login API
-      console.log("Login attempt:", formData);
-      // const response = await fetch("/api/auth/login", {
-      //   method: "POST",
-      //   headers: { "Content-Type": "application/json" },
-      //   body: JSON.stringify(formData),
-      // });
-      // const data = await response.json();
+      const response = await fetch("http://localhost:5000/users/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const data = await response.json();
+      if (response.ok) {
+        // Store user data if needed
+        localStorage.setItem('user', JSON.stringify(data.user));
+        navigate("/dashboard");
+      } else {
+        alert(data.message || "Login failed");
+      }
     } catch (error) {
       console.error("Login error:", error);
+      alert("An error occurred during login");
     } finally {
       setLoading(false);
     }
+    
   };
 
   return (
@@ -104,13 +112,13 @@ const Login = () => {
             )}
           </div>
 
-          <Button
+          <a href="/dashboard"><Button
             type="submit"
             disabled={loading}
             className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 rounded-lg transition"
           >
-            {loading ? "Signing in..." : "Sign In"}
-          </Button>
+            {loading ? "Signing in..." : "Log In"}
+          </Button></a>
         </form>
 
         <div className="mt-6 text-center">

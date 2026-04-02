@@ -6,18 +6,17 @@ import { Button } from "../ui/button";
 
 const Navbar = () => {
   return (
-    <header className="fixed top-0 left-0 w-full bg-white shadow-md flex items-center justify-between py-3 px-10 z-50">
+    <header className=" fixed top-0 left-0 w-full bg-white shadow-md flex items-center justify-between py-2 px-10 z-50">
       <div className="flex items-center gap-4">
         <img src="\logo.jpeg" alt="Logo" className="h-10 w-10" />
-        <h1 className="text-2xl font-bold">CRM</h1>
+        <h1 className="text-2xl font-bold ">CRM</h1>
       </div>
 
-      <div className="flex gap-8">
+      <div className=" flex justify-between items-center flex-wrap gap-8">
         <nav className="flex items-center gap-8 [&>a]:hover:underline font-medium text-gray-800">
-          <a href="#home">Home</a>
-          <a href="#customers">Customers</a>
-          <a href="#reports">Reports</a>
-          <a href="#settings">Settings</a>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#about">About</a>
         </nav>
         <div className="flex items-center gap-3">
           <Link to="/login">

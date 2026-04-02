@@ -1,10 +1,11 @@
 /** @format */
 
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
 const Signup = () => {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -60,24 +61,25 @@ const Signup = () => {
 
     setLoading(true);
     try {
-      // TODO: Call signup API
-      console.log("Signup attempt:", {
-        name: formData.name,
-        email: formData.email,
-        password: formData.password,
+      const response = await fetch("http://localhost:5000/users/create", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          password: formData.password,
+        }),
       });
-      // const response = await fetch("/api/auth/signup", {
-      //   method: "POST",
-      //   headers: { "Content-Type": "application/json" },
-      //   body: JSON.stringify({
-      //     name: formData.name,
-      //     email: formData.email,
-      //     password: formData.password,
-      //   }),
-      // });
-      // const data = await response.json();
+      const data = await response.json();
+      if (response.ok) {
+        alert("Account created successfully!");
+        navigate("/login");
+      } else {
+        alert(data.message || "Signup failed");
+      }
     } catch (error) {
       console.error("Signup error:", error);
+      alert("An error occurred during signup");
     } finally {
       setLoading(false);
     }

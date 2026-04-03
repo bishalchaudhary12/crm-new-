@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { registerUser } from "@/api/auth";
 
 const Signup = () => {
   const navigate = useNavigate();
@@ -41,8 +42,8 @@ const Signup = () => {
     }
     if (!formData.password) {
       newErrors.password = "Password is required";
-    } else if (formData.password.length < 6) {
-      newErrors.password = "Password must be at least 6 characters";
+    } else if (formData.password.length < 8) {
+      newErrors.password = "Password must be at least 8 characters";
     }
     if (formData.password !== formData.confirmPassword) {
       newErrors.confirmPassword = "Passwords do not match";
@@ -61,25 +62,18 @@ const Signup = () => {
 
     setLoading(true);
     try {
-      const response = await fetch("http://localhost:5000/users/create", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          password: formData.password,
-        }),
+      const data = await registerUser({
+        name: formData.name,
+        email: formData.email,
+        password: formData.password,
       });
-      const data = await response.json();
-      if (response.ok) {
-        alert("Account created successfully!");
-        navigate("/login");
-      } else {
-        alert(data.message || "Signup failed");
-      }
+      localStorage.setItem("token", data.token);
+      alert("Account created successfully!");
+      navigate("/login");
     } catch (error) {
       console.error("Signup error:", error);
-      alert("An error occurred during signup");
+      const message = error.response?.data?.message || "An error occurred during signup";
+      alert(message);
     } finally {
       setLoading(false);
     }

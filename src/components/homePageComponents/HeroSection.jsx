@@ -76,7 +76,7 @@ export default function Hero() {
             </button></a>
 
             <button className="px-6 py-3 rounded-xl border border-white/30 backdrop-blur-md hover:bg-white/10 transition">
-              Live Demo
+               Demo
             </button>
           </div>
         </div>

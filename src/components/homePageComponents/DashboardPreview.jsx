@@ -1,3 +1,5 @@
+/** @format */
+
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { BarChart3, Users, Calendar } from "lucide-react";
@@ -56,18 +58,43 @@ export default function DashboardPreview() {
                 <tr className="border-b border-zinc-700">
                   <th className="py-2 px-3 text-zinc-400 text-sm">Customer</th>
                   <th className="py-2 px-3 text-zinc-400 text-sm">Status</th>
-                  <th className="py-2 px-3 text-zinc-400 text-sm">Last Contact</th>
+                  <th className="py-2 px-3 text-zinc-400 text-sm">
+                    Last Contact
+                  </th>
                   <th className="py-2 px-3 text-zinc-400 text-sm">Value</th>
                 </tr>
               </thead>
               <tbody>
                 {[
-                  { name: 'Acme Corp', status: 'Active', last: '2026-03-28', value: '$1,200' },
-                  { name: 'Beta LLC', status: 'Pending', last: '2026-03-27', value: '$3,400' },
-                  { name: 'Gamma Inc', status: 'Active', last: '2026-03-26', value: '$2,100' },
-                  { name: 'Delta Ltd', status: 'Inactive', last: '2026-03-25', value: '$900' },
+                  {
+                    name: "pushparaj shah",
+                    status: "Active",
+                    last: "2026-03-28",
+                    value: "$1,200",
+                  },
+                  {
+                    name: "Anuj Chaudhary",
+                    status: "Pending",
+                    last: "2026-03-27",
+                    value: "$3,400",
+                  },
+                  {
+                    name: "Bishal chaudhary",
+                    status: "Active",
+                    last: "2026-03-26",
+                    value: "$2,100",
+                  },
+                  {
+                    name: "Ranjit Singh",
+                    status: "Inactive",
+                    last: "2026-03-25",
+                    value: "$900",
+                  },
                 ].map((row, i) => (
-                  <tr key={i} className="border-b border-zinc-700 hover:bg-zinc-700/20 transition">
+                  <tr
+                    key={i}
+                    className="border-b border-zinc-700 hover:bg-zinc-700/20 transition"
+                  >
                     <td className="py-2 px-3">{row.name}</td>
                     <td className="py-2 px-3">{row.status}</td>
                     <td className="py-2 px-3">{row.last}</td>

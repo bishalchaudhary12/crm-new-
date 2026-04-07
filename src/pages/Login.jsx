@@ -1,47 +1,73 @@
 /** @format */
 
-import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import React, { useState, useContext } from "react";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { AuthContext } from "@/context/AuthContext";
 
 const Login = () => {
+  const { login, isAuthenticated } = useContext(AuthContext);
   const navigate = useNavigate();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [fieldErrors, setFieldErrors] = useState({});
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
+  const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
-  const getFirstError = (field) => fieldErrors[field]?.[0] || "";
+
+  if (isAuthenticated) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+    setErrors((prev) => ({
+      ...prev,
+      [name]: "",
+    }));
+  };
+
+  const validateForm = () => {
+    const newErrors = {};
+    if (!formData.email) {
+      newErrors.email = "Email is required";
+    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+      newErrors.email = "Email is invalid";
+    }
+    if (!formData.password) {
+      newErrors.password = "Password is required";
+    } else if (formData.password.length < 6) {
+      newErrors.password = "Password must be at least 6 characters";
+    }
+    return newErrors;
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const newErrors = validateForm();
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
 
     setLoading(true);
     try {
-      const response = await fetch("http://localhost:5000/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
-
-      const data = await response.json();
-      console.log("Full response:", data);
-
-      if (!response?.ok) {
-        if (data.message === "User not found") {
-          setFieldErrors({ email: [data.message] });
-        } else if (data.message === "Incorrect password") {
-          setFieldErrors({ password: [data.message] });
-        } else {
-          setFieldErrors({ email: [data.message] }); // fallback
-        }
-        return;
-      }
-
-      localStorage.setItem("token", data.token);
+      const name = formData.email.split("@")[0];
+      const userData = {
+        email: formData.email,
+        name: name.charAt(0).toUpperCase() + name.slice(1),
+        id: Math.random(),
+      };
+      login(userData);
       navigate("/dashboard", { replace: true });
     } catch (error) {
       console.error("Login error:", error);
-      alert("An error occurred during login");
+      setErrors({ submit: "Login failed. Please try again." });
     } finally {
       setLoading(false);
     }
@@ -55,6 +81,12 @@ const Login = () => {
           Sign in to your account
         </p>
 
+        {errors.submit && (
+          <div className="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded-lg text-sm">
+            {errors.submit}
+          </div>
+        )}
+
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -63,15 +95,13 @@ const Login = () => {
             <input
               type="email"
               name="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              value={formData.email}
+              onChange={handleChange}
               placeholder="Enter your email"
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
-            {getFirstError("email") && (
-              <p className="text-red-500 text-sm mt-1">
-                {getFirstError("email")}
-              </p>
+            {errors.email && (
+              <p className="text-red-500 text-sm mt-1">{errors.email}</p>
             )}
           </div>
 
@@ -82,16 +112,14 @@ const Login = () => {
             <input
               type="password"
               name="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              value={formData.password}
+              onChange={handleChange}
               placeholder="Enter your password"
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
 
-            {getFirstError("password") && (
-              <p className="text-red-500 text-sm mt-1">
-                {getFirstError("password")}
-              </p>
+            {errors.password && (
+              <p className="text-red-500 text-sm mt-1">{errors.password}</p>
             )}
           </div>
 

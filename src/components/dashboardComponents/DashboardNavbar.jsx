@@ -1,6 +1,7 @@
 import { Bell, Search, User } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,17 +14,14 @@ export default function DashboardNavbar() {
     <div className="w-full h-16 border-b bg-white flex items-center justify-between px-6">
       {/* Left - Logo */}
       <div className="flex items-center gap-3">
-    <img src="/logo.jpeg" alt="" className="h-10 w-10"/>
-    
+        <img src="/logo.jpeg" alt="" className="h-10 w-10" />
+
         <h1 className="text-xl font-semibold">CRM Dashboard</h1>
       </div>
 
       {/* Center - Search */}
       <div className="hidden md:flex w-100">
-        <Input
-          placeholder="Search customers, leads..."
-          className="w-full"
-        />
+        <Input placeholder="Search customers, leads..." className="w-full" />
       </div>
 
       {/* Right - Actions */}
@@ -47,9 +45,7 @@ export default function DashboardNavbar() {
           <DropdownMenuContent align="end">
             <DropdownMenuItem>Profile</DropdownMenuItem>
             <DropdownMenuItem>Settings</DropdownMenuItem>
-            <DropdownMenuItem className="text-red-500">
-              Logout
-            </DropdownMenuItem>
+            <DropdownMenuItem className="text-red-500">Logout</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

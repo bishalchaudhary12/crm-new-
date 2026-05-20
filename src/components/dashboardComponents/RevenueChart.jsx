@@ -18,18 +18,32 @@ ChartJS.register(
   LineElement,
   Title,
   Tooltip,
-  Legend
+  Legend,
 );
 
 const RevenueChart = () => {
   const data = {
     labels: [
-      "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
     ],
     datasets: [
       {
         label: "Revenue ($)",
-        data: [1200, 1900, 1500, 2200, 3000, 2500, 3200, 4000, 3800, 4200, 4500, 5000],
+        data: [
+          1200, 1900, 1500, 2200, 3000, 2500, 3200, 4000, 3800, 4200, 4500,
+          5000,
+        ],
         borderColor: "rgba(75, 192, 192, 1)",
         backgroundColor: "rgba(75, 192, 192, 0.2)",
         tension: 0.4, // smooth curve
@@ -46,7 +60,7 @@ const RevenueChart = () => {
   };
 
   return (
-    <div className="p-6 ml-64">
+    <div className="p-6">
       <h1 className="text-2xl font-bold mb-4">Revenue Chart</h1>
       <div className="bg-white shadow rounded-lg p-4">
         <Line data={data} options={options} />

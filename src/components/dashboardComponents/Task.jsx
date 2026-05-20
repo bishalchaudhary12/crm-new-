@@ -18,13 +18,12 @@ const Task = () => {
       status: "In Progress",
       dueDate: "2026-04-07",
     },
-    
   ]);
 
   const [search, setSearch] = useState("");
 
   const filteredTasks = tasks.filter((task) =>
-    task.title.toLowerCase().includes(search.toLowerCase())
+    task.title.toLowerCase().includes(search.toLowerCase()),
   );
 
   const handleDelete = (id) => {
@@ -32,15 +31,20 @@ const Task = () => {
   };
 
   const toggleStatus = (id) => {
-    setTasks(tasks.map((task) =>
-      task.id === id
-        ? { ...task, status: task.status === "Completed" ? "Pending" : "Completed" }
-        : task
-    ));
+    setTasks(
+      tasks.map((task) =>
+        task.id === id
+          ? {
+              ...task,
+              status: task.status === "Completed" ? "Pending" : "Completed",
+            }
+          : task,
+      ),
+    );
   };
 
   return (
-    <div className="p-6 ml-64">
+    <div className="p-6">
       <h1 className="text-2xl font-bold mb-4">Tasks</h1>
 
       <input
@@ -74,7 +78,9 @@ const Task = () => {
                   <td className="p-3">
                     <span
                       className={`px-2 py-1 rounded text-white text-sm ${
-                        task.status === "Completed" ? "bg-green-500" : "bg-yellow-500"
+                        task.status === "Completed"
+                          ? "bg-green-500"
+                          : "bg-yellow-500"
                       }`}
                     >
                       {task.status}

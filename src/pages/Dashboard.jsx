@@ -1,93 +1,327 @@
 // Dashboard.jsx
 import React, { useContext } from "react";
-import DashSidebar from "@/components/dashboardComponents/DashSidebar";
 import { AuthContext } from "@/context/AuthContext";
-import { CheckCircle, Clock, Mail } from "lucide-react";
+import {
+  CheckCircle,
+  Clock,
+  Mail,
+  Code2,
+  Database,
+  Brain,
+  Server,
+  Activity,
+  Bug,
+} from "lucide-react";
 
 const Dashboard = () => {
   const { user } = useContext(AuthContext);
 
   const firstName = user?.name?.split(" ")[0] || "User";
 
-  const recentActivities = [
-    { text: "New lead from Nisha Patel", type: "new", time: "2 hours ago" },
-    { text: "Customer contacted via email", type: "email", time: "5 hours ago" },
-    { text: "Deal closed with Acme Corp", type: "deal", time: "1 day ago" },
+  // =========================
+  // TECH STACK DATA
+  // =========================
+  const techStacks = [
+    {
+      title: "Frontend",
+      tech: "React / Next.js",
+      projects: 12,
+      color: "bg-blue-500",
+      icon: <Code2 className="w-6 h-6 text-white" />,
+    },
+    {
+      title: "Backend",
+      tech: "Laravel / Express",
+      projects: 8,
+      color: "bg-green-500",
+      icon: <Server className="w-6 h-6 text-white" />,
+    },
+    {
+      title: "Database",
+      tech: "MongoDB / MySQL",
+      projects: 10,
+      color: "bg-yellow-500",
+      icon: <Database className="w-6 h-6 text-white" />,
+    },
+    {
+      title: "Machine Learning",
+      tech: "Python / TensorFlow",
+      projects: 4,
+      color: "bg-purple-500",
+      icon: <Brain className="w-6 h-6 text-white" />,
+    },
   ];
 
-  const activityBadge = (type) => {
-    switch (type) {
-      case "new":
-        return <span className="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded-full">New</span>;
-      case "email":
-        return <span className="px-3 py-1 bg-green-100 text-green-800 text-xs font-medium rounded-full">Email</span>;
-      case "deal":
-        return <span className="px-3 py-1 bg-yellow-100 text-yellow-800 text-xs font-medium rounded-full">Deal</span>;
+  // =========================
+  // PROJECT PROGRESS
+  // =========================
+  const projectProgress = [
+    {
+      name: "Ecommerce CRM",
+      tech: "React + Express",
+      progress: 75,
+    },
+    {
+      name: "School ERP System",
+      tech: "Laravel + MySQL",
+      progress: 45,
+    },
+    {
+      name: "AI Chatbot",
+      tech: "Python ML",
+      progress: 90,
+    },
+    {
+      name: "Ticket Booking App",
+      tech: "Next.js + MongoDB",
+      progress: 60,
+    },
+  ];
+
+  // =========================
+  // DEVELOPERS
+  // =========================
+  const developers = [
+    {
+      name: "Ramesh",
+      role: "Frontend Developer",
+      task: "Dashboard UI",
+      status: "Working",
+    },
+    {
+      name: "Sita",
+      role: "Backend Developer",
+      task: "Laravel API",
+      status: "Completed",
+    },
+    {
+      name: "Hari",
+      role: "Database Engineer",
+      task: "MongoDB Schema",
+      status: "Pending",
+    },
+    {
+      name: "Aayush",
+      role: "ML Engineer",
+      task: "AI Prediction Model",
+      status: "Working",
+    },
+  ];
+
+  // =========================
+  // ACTIVITIES
+  // =========================
+  const recentActivities = [
+    {
+      text: "Login API completed",
+      type: "success",
+      time: "1 hour ago",
+    },
+    {
+      text: "Bug found in payment gateway",
+      type: "bug",
+      time: "3 hours ago",
+    },
+    {
+      text: "Client requested Laravel website",
+      type: "client",
+      time: "5 hours ago",
+    },
+    {
+      text: "Database connected successfully",
+      type: "success",
+      time: "Yesterday",
+    },
+  ];
+
+  // =========================
+  // STATUS BADGE
+  // =========================
+  const statusBadge = (status) => {
+    switch (status) {
+      case "Working":
+        return (
+          <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">
+            Working
+          </span>
+        );
+
+      case "Completed":
+        return (
+          <span className="px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">
+            Completed
+          </span>
+        );
+
+      case "Pending":
+        return (
+          <span className="px-3 py-1 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-700">
+            Pending
+          </span>
+        );
+
       default:
-        return <span className="px-3 py-1 bg-gray-100 text-gray-800 text-xs font-medium rounded-full">Info</span>;
+        return null;
     }
   };
 
-  const topMetrics = [
-    { title: "Total Customers", value: "1,234", change: "+12%", trend: "up", color: "bg-blue-500" },
-    { title: "Active Leads", value: "287", change: "+8%", trend: "up", color: "bg-green-500" },
-    { title: "Conversion Rate", value: "24.5%", change: "-2.1%", trend: "down", color: "bg-red-500" },
-    { title: "Revenue", value: "$45,231", change: "+18%", trend: "up", color: "bg-purple-500" },
-  ];
-
   return (
-    <div className="min-h-screen bg-gray-50 flex">
-      {/* Sidebar */}
-      <DashSidebar />
-
-      {/* Main Content */}
-      <main className="pt-16 px-6 md:px-10 transition-all duration-300 ml-64">
+    <div className="max-w-7xl mx-auto p-6">
+      <main className="space-y-8">
         <div className="max-w-7xl mx-auto space-y-8">
-          {/* Greeting Section */}
-          <div className="mb-6">
+          {/* ========================= */}
+          {/* HEADER */}
+          {/* ========================= */}
+          <div>
             <h1 className="text-4xl font-bold text-gray-900">
-              Hello, <span className="text-blue-500">{firstName}</span>!
+              Welcome, <span className="text-blue-600">{firstName}</span>
             </h1>
-            <p className="text-gray-600 mt-1">
-              Here’s a quick overview of your business performance today.
+
+            <p className="text-gray-600 mt-2">
+              Manage all company projects, developers, and technologies from one
+              dashboard.
             </p>
           </div>
 
-          {/* Top Metrics Cards */}
+          {/* ========================= */}
+          {/* TECH STACK CARDS */}
+          {/* ========================= */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {topMetrics.map((metric, idx) => (
+            {techStacks.map((item, index) => (
               <div
-                key={idx}
-                className={`p-6 rounded-xl shadow-lg hover:shadow-2xl transition transform hover:-translate-y-1 bg-white`}
+                key={index}
+                className="bg-white rounded-2xl shadow-md p-6 hover:shadow-xl transition"
               >
-                <h3 className="text-gray-600 font-medium text-sm">{metric.title}</h3>
-                <p className="text-3xl font-bold text-gray-900 mt-1">{metric.value}</p>
-                <p className={`text-xs mt-2 ${metric.trend === "up" ? "text-green-600" : "text-red-600"}`}>
-                  {metric.change} from last month
-                </p>
+                <div
+                  className={`w-14 h-14 rounded-xl flex items-center justify-center ${item.color}`}
+                >
+                  {item.icon}
+                </div>
+
+                <h2 className="text-xl font-bold mt-4 text-gray-900">
+                  {item.title}
+                </h2>
+
+                <p className="text-gray-500 mt-1">{item.tech}</p>
+
+                <div className="mt-4">
+                  <span className="text-3xl font-bold text-gray-900">
+                    {item.projects}
+                  </span>
+
+                  <span className="text-gray-500 ml-2">Active Projects</span>
+                </div>
               </div>
             ))}
           </div>
 
-          {/* Recent Activity */}
-          <div className="bg-white rounded-xl shadow-lg p-6">
-            <h2 className="text-xl font-bold text-gray-900 mb-4">Recent Activity</h2>
+          {/* ========================= */}
+          {/* PROJECT PROGRESS */}
+          {/* ========================= */}
+          <div className="bg-white rounded-2xl shadow-md p-6">
+            <div className="flex items-center gap-2 mb-6">
+              <Activity className="w-6 h-6 text-blue-600" />
+              <h2 className="text-2xl font-bold text-gray-900">
+                Live Project Progress
+              </h2>
+            </div>
+
+            <div className="space-y-6">
+              {projectProgress.map((project, index) => (
+                <div key={index}>
+                  <div className="flex justify-between mb-2">
+                    <div>
+                      <h3 className="font-semibold text-gray-900">
+                        {project.name}
+                      </h3>
+
+                      <p className="text-sm text-gray-500">{project.tech}</p>
+                    </div>
+
+                    <span className="font-bold text-blue-600">
+                      {project.progress}%
+                    </span>
+                  </div>
+
+                  <div className="w-full bg-gray-200 rounded-full h-3">
+                    <div
+                      className="bg-blue-500 h-3 rounded-full"
+                      style={{ width: `${project.progress}%` }}
+                    ></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* ========================= */}
+          {/* DEVELOPERS TABLE */}
+          {/* ========================= */}
+          <div className="bg-white rounded-2xl shadow-md p-6 overflow-x-auto">
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">
+              Developers Working Status
+            </h2>
+
+            <table className="w-full">
+              <thead>
+                <tr className="border-b">
+                  <th className="text-left py-3">Developer</th>
+                  <th className="text-left py-3">Role</th>
+                  <th className="text-left py-3">Current Task</th>
+                  <th className="text-left py-3">Status</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {developers.map((dev, index) => (
+                  <tr
+                    key={index}
+                    className="border-b last:border-none hover:bg-gray-50"
+                  >
+                    <td className="py-4 font-medium">{dev.name}</td>
+
+                    <td className="py-4 text-gray-600">{dev.role}</td>
+
+                    <td className="py-4">{dev.task}</td>
+
+                    <td className="py-4">{statusBadge(dev.status)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* ========================= */}
+          {/* RECENT ACTIVITY */}
+          {/* ========================= */}
+          <div className="bg-white rounded-2xl shadow-md p-6">
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">
+              Recent Activities
+            </h2>
+
             <div className="space-y-4">
-              {recentActivities.map((activity, idx) => (
+              {recentActivities.map((activity, index) => (
                 <div
-                  key={idx}
-                  className="flex items-center justify-between border-b border-gray-200 pb-3 last:border-none last:pb-0"
+                  key={index}
+                  className="flex justify-between items-center border-b pb-4 last:border-none"
                 >
                   <div className="flex items-center gap-3">
-                    {activity.type === "new" && <CheckCircle className="w-5 h-5 text-blue-500" />}
-                    {activity.type === "email" && <Mail className="w-5 h-5 text-green-500" />}
-                    {activity.type === "deal" && <Clock className="w-5 h-5 text-yellow-500" />}
-                    <span className="text-gray-900">{activity.text}</span>
+                    {activity.type === "success" && (
+                      <CheckCircle className="w-5 h-5 text-green-500" />
+                    )}
+
+                    {activity.type === "bug" && (
+                      <Bug className="w-5 h-5 text-red-500" />
+                    )}
+
+                    {activity.type === "client" && (
+                      <Mail className="w-5 h-5 text-blue-500" />
+                    )}
+
+                    <span className="text-gray-800">{activity.text}</span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    {activityBadge(activity.type)}
-                    <span className="text-gray-400 text-sm">{activity.time}</span>
-                  </div>
+
+                  <span className="text-sm text-gray-400">{activity.time}</span>
                 </div>
               ))}
             </div>

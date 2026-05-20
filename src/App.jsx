@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import HomePage from "./pages/HomePage";
 import Login from "./pages/Login";
@@ -12,21 +12,54 @@ import Task from "./components/dashboardComponents/Task";
 import LeadTable from "./components/dashboardComponents/LeadTable";
 import RevenueChart from "./components/dashboardComponents/RevenueChart";
 import TopMetricsCard from "./components/dashboardComponents/TopMetricsCard";
+import DashboardLayout from "./components/DashSidebar/DashboardLayout";
+import ClientProjects from "./pages/client/ClientProjects";
+import ClientProjectDetails from "./pages/client/ClientProjectDetails";
 function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route
+            path="/"
+            element={<Navigate to="/client/project/1" replace />}
+          />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
+          <Route path="/client/projects" element={<ClientProjects />} />
+          <Route
+            path="/client/project/:projectId"
+            element={<ClientProjectDetails />}
+          />
 
           {/* Dashboard */}
           <Route
             path="/dashboard"
             element={
               <ProtectedRoute>
-                <Dashboard />
+                <DashboardLayout>
+                  <Dashboard />
+                </DashboardLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/dashboard/client-projects"
+            element={
+              <ProtectedRoute>
+                <DashboardLayout>
+                  <ClientProjects />
+                </DashboardLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/dashboard/client/project/:projectId"
+            element={
+              <ProtectedRoute>
+                <DashboardLayout>
+                  <ClientProjectDetails />
+                </DashboardLayout>
               </ProtectedRoute>
             }
           />
@@ -36,9 +69,10 @@ function App() {
             path="/dashboard/activities"
             element={
               <ProtectedRoute>
-                <Activities />
+                <DashboardLayout>
+                  <Activities />
+                </DashboardLayout>
               </ProtectedRoute>
-
             }
           />
           {/* Reports route  */}
@@ -46,7 +80,9 @@ function App() {
             path="/dashboard/reports"
             element={
               <ProtectedRoute>
-                <Reports />
+                <DashboardLayout>
+                  <Reports />
+                </DashboardLayout>
               </ProtectedRoute>
             }
           />
@@ -55,16 +91,20 @@ function App() {
             path="/dashboard/settings"
             element={
               <ProtectedRoute>
-                <Settings />
+                <DashboardLayout>
+                  <Settings />
+                </DashboardLayout>
               </ProtectedRoute>
             }
           />
           {/* Tasks route  */}
           <Route
-            path="/dashboard/tasks" 
+            path="/dashboard/tasks"
             element={
               <ProtectedRoute>
-                <Task />  
+                <DashboardLayout>
+                  <Task />
+                </DashboardLayout>
               </ProtectedRoute>
             }
           />
@@ -73,7 +113,9 @@ function App() {
             path="/dashboard/leads"
             element={
               <ProtectedRoute>
-                <LeadTable />
+                <DashboardLayout>
+                  <LeadTable />
+                </DashboardLayout>
               </ProtectedRoute>
             }
           />
@@ -82,7 +124,9 @@ function App() {
             path="/dashboard/revenue-chart"
             element={
               <ProtectedRoute>
-                <RevenueChart />
+                <DashboardLayout>
+                  <RevenueChart />
+                </DashboardLayout>
               </ProtectedRoute>
             }
           />
@@ -90,15 +134,14 @@ function App() {
           {/* Top Metrics Cards route  */}
           <Route
             path="/dashboard/top-metrics"
-
-
             element={
               <ProtectedRoute>
-                <TopMetricsCard />
+                <DashboardLayout>
+                  <TopMetricsCard />
+                </DashboardLayout>
               </ProtectedRoute>
             }
           />
-
         </Routes>
       </AuthProvider>
     </BrowserRouter>

@@ -28,18 +28,75 @@ const Leads = () => {
 
   const [search, setSearch] = useState("");
 
-  const filteredLeads = leads.filter((lead) =>
-    lead.name.toLowerCase().includes(search.toLowerCase())
-  );
+  // ➕ Add Lead
+  const handleAdd = () => {
+    const name = prompt("Enter name:");
+    if (!name) return;
 
+    const newLead = {
+      id: Date.now(),
+      name,
+      company: "New Company",
+      email: "new@email.com",
+      phone: "9800000000",
+      source: "Website",
+      assignedTo: "Admin",
+      status: "New",
+      dateAdded: new Date().toISOString().split("T")[0],
+    };
+
+    setLeads([newLead, ...leads]);
+  };
+
+  // ✏️ Edit
+  const handleEdit = (id) => {
+    const newName = prompt("Enter new name:");
+    if (!newName) return;
+
+    setLeads(
+      leads.map((lead) => (lead.id === id ? { ...lead, name: newName } : lead)),
+    );
+  };
+
+  // ❌ Delete (with confirm)
   const handleDelete = (id) => {
+    const confirmDelete = window.confirm("Are you sure?");
+    if (!confirmDelete) return;
+
     setLeads(leads.filter((lead) => lead.id !== id));
   };
 
-  return (
-    <div className="p-6 ml-64">
-      <h1 className="text-2xl font-bold mb-4">Leads</h1>
+  // 🔍 Search (better)
+  const filteredLeads = leads.filter((lead) =>
+    [lead.name, lead.email, lead.company]
+      .join(" ")
+      .toLowerCase()
+      .includes(search.toLowerCase()),
+  );
 
+  // 🎨 Status Color
+  const getStatusColor = (status) => {
+    if (status === "New") return "bg-blue-500";
+    if (status === "Contacted") return "bg-yellow-500";
+    if (status === "Converted") return "bg-green-500";
+    return "bg-red-500";
+  };
+
+  return (
+    <div className="p-6">
+      {/* Header */}
+      <div className="flex justify-between mb-4">
+        <h1 className="text-2xl font-bold">Leads</h1>
+
+        <button
+          onClick={handleAdd}
+          className="bg-blue-500 text-white px-4 py-2 rounded"
+        >
+          ➕ Add Lead
+        </button>
+      </div>
+
+      {/* Search */}
       <input
         type="text"
         placeholder="Search lead..."
@@ -48,6 +105,7 @@ const Leads = () => {
         onChange={(e) => setSearch(e.target.value)}
       />
 
+      {/* Table */}
       <div className="bg-white shadow rounded-lg overflow-hidden">
         <table className="w-full text-left">
           <thead className="bg-gray-100">
@@ -74,24 +132,27 @@ const Leads = () => {
                   <td className="p-3">{lead.phone}</td>
                   <td className="p-3">{lead.source}</td>
                   <td className="p-3">{lead.assignedTo}</td>
+
                   <td className="p-3">
                     <span
-                      className={`px-2 py-1 rounded text-white text-sm ${
-                        lead.status === "New"
-                          ? "bg-blue-500"
-                          : lead.status === "Contacted"
-                          ? "bg-yellow-500"
-                          : lead.status === "Converted"
-                          ? "bg-green-500"
-                          : "bg-red-500"
-                      }`}
+                      className={`px-2 py-1 text-white text-sm rounded ${getStatusColor(
+                        lead.status,
+                      )}`}
                     >
                       {lead.status}
                     </span>
                   </td>
+
                   <td className="p-3">{lead.dateAdded}</td>
+
                   <td className="p-3">
-                    <button className="text-blue-500 mr-2">Edit</button>
+                    <button
+                      onClick={() => handleEdit(lead.id)}
+                      className="text-blue-500 mr-2"
+                    >
+                      Edit
+                    </button>
+
                     <button
                       onClick={() => handleDelete(lead.id)}
                       className="text-red-500"
